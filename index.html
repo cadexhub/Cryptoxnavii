@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="refresh" content="1; url=https://t.me/cryptoxnavi" />
+  <title>NaviXcrypto — Opening Telegram</title>
+  <style>
+    :root {
+      --bg-dark: #040d0a;
+      --bg-card: rgba(11, 28, 22, 0.86);
+      --border: rgba(52, 211, 153, 0.24);
+      --accent: #10b981;
+      --accent-bright: #34d399;
+      --gold: #f5c542;
+      --text-main: #f3f7f5;
+      --text-muted: #96b0a6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Animated Emerald Grid & Aurora Glow */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(16, 185, 129, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 185, 129, 0.07) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 80%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .aurora {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.24) 0%, rgba(245, 197, 66, 0.08) 45%, transparent 72%);
+      filter: blur(42px);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulseGlow 4s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.75; }
+      100% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+    }
+
+    /* Glassmorphic Card */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px 22px 24px;
+      text-align: center;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Circular Logo Frame */
+    .logo-wrap {
+      width: 122px;
+      height: 122px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #ffe082, #d49b1a, #34d399);
+      box-shadow:
+        0 0 28px rgba(245, 197, 66, 0.28),
+        0 0 42px rgba(16, 185, 129, 0.22);
+      position: relative;
+    }
+
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #07090b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-inner img,
+    .logo-inner svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      box-shadow: 0 0 8px var(--accent-bright);
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Circular SVG Progress Ring */
+    .timer-wrap {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timer-wrap svg {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: rgba(16, 40, 32, 0.65);
+      stroke: rgba(52, 211, 153, 0.18);
+      stroke-width: 5;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: url(#ringGrad);
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-dasharray: 213.6;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.05s linear;
+    }
+
+    .timer-text {
+      position: relative;
+      z-index: 1;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent-bright);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Shimmer CTA Button */
+    .btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+      color: #03120c;
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.32);
+      transition: transform 0.14s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 2.4s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -100%; }
+      55%, 100% { left: 150%; }
+    }
+
+    .handle {
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="aurora"></div>
+
+  <main class="card">
+    <div class="logo-wrap">
+      <div class="logo-inner" id="logo-container">
+        <!-- Automatically loads logo.png if uploaded to the repo; otherwise falls back to custom NaviX CRYPTO emblem -->
+        <img
+          src="logo.png"
+          alt="NaviX CRYPTO"
+          onerror="this.style.display='none'; document.getElementById('fallback-emblem').style.display='block';"
+        />
+        <svg id="fallback-emblem" style="display:none;" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bgGrad" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#261d0a"/>
+              <stop offset="65%" stop-color="#0b0c0e"/>
+              <stop offset="100%" stop-color="#050608"/>
+            </radialGradient>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff0a6"/>
+              <stop offset="45%" stop-color="#f5c542"/>
+              <stop offset="100%" stop-color="#b87d14"/>
+            </linearGradient>
+            <linearGradient id="silverGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="55%" stop-color="#cfd8dc"/>
+              <stop offset="100%" stop-color="#78909c"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Outer Coin Base -->
+          <circle cx="120" cy="120" r="116" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="6"/>
+          <circle cx="120" cy="120" r="108" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-opacity="0.75"/>
+
+          <!-- Subtle Globe Arc & Grid -->
+          <ellipse cx="120" cy="68" rx="54" ry="34" fill="none" stroke="#d49b1a" stroke-width="1" stroke-opacity="0.35"/>
+          <path d="M72 68 Q120 48 168 68 M84 52 Q120 40 156 52 M120 34 L120 96" stroke="#d49b1a" stroke-width="0.9" stroke-opacity="0.3" fill="none"/>
+
+          <!-- Rising Chart Bars & Arrow -->
+          <g fill="url(#goldGrad)" opacity="0.85">
+            <rect x="158" y="84" width="6" height="16" rx="1"/>
+            <rect x="168" y="74" width="6" height="24" rx="1"/>
+            <rect x="178" y="64" width="6" height="32" rx="1"/>
+            <path d="M148 92 L188 54 L180 54 M188 54 L188 62" stroke="url(#goldGrad)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Crown -->
+          <path d="M97 65 L93 48 L107 56 L120 43 L133 56 L147 48 L143 65 Z" fill="url(#goldGrad)" stroke="#4a3204" stroke-width="1.2"/>
+          <rect x="97" y="66" width="46" height="4" rx="2" fill="url(#goldGrad)"/>
+
+          <!-- Left BTC Badge -->
+          <circle cx="42" cy="108" r="22" fill="#1c1506" stroke="url(#goldGrad)" stroke-width="2.5"/>
+          <text x="42" y="116" text-anchor="middle" fill="url(#goldGrad)" font-size="22" font-weight="900">₿</text>
+
+          <!-- Right USDT Badge -->
+          <circle cx="198" cy="112" r="22" fill="#0c3b2e" stroke="#34d399" stroke-width="2.5"/>
+          <text x="198" y="120" text-anchor="middle" fill="#ffffff" font-size="21" font-weight="900">₮</text>
+
+          <!-- Bold NX Monogram -->
+          <text x="90" y="124" text-anchor="middle" fill="url(#goldGrad)" font-size="58" font-weight="900" letter-spacing="-2">N</text>
+          <text x="148" y="124" text-anchor="middle" fill="url(#silverGrad)" font-size="58" font-weight="900" letter-spacing="-2">X</text>
+
+          <!-- NaviX Title -->
+          <text x="104" y="156" text-anchor="middle" fill="url(#silverGrad)" font-size="31" font-weight="900" letter-spacing="0.5">Navi</text>
+          <text x="155" y="156" text-anchor="middle" fill="url(#goldGrad)" font-size="31" font-weight="900">X</text>
+
+          <!-- CRYPTO Subtitle -->
+          <line x1="48" y1="169" x2="78" y2="169" stroke="url(#goldGrad)" stroke-width="2"/>
+          <text x="120" y="173" text-anchor="middle" fill="url(#goldGrad)" font-size="13" font-weight="800" letter-spacing="3">CRYPTO</text>
+          <line x1="162" y1="169" x2="192" y2="169" stroke="url(#goldGrad)" stroke-width="2"/>
+
+          <!-- Tagline -->
+          <text x="120" y="185" text-anchor="middle" fill="#d8dee9" font-size="5.6" font-weight="700" letter-spacing="0.6">DIGITAL ASSETS • CRYPTO INSIGHTS • MARKET EDUCATION</text>
+
+          <!-- Five Mini Crypto Badges -->
+          <g transform="translate(0, 200)">
+            <circle cx="76" cy="0" r="8.5" fill="#1f1a0a" stroke="#f5c542" stroke-width="1.2"/>
+            <text x="76" y="3" text-anchor="middle" fill="#f5c542" font-size="8" font-weight="800">❖</text>
+
+            <circle cx="98" cy="0" r="8.5" fill="#2b1705" stroke="#f7931a" stroke-width="1.2"/>
+            <text x="98" y="3" text-anchor="middle" fill="#f7931a" font-size="9" font-weight="800">₿</text>
+
+            <circle cx="120" cy="0" r="8.5" fill="#141824" stroke="#90caf9" stroke-width="1.2"/>
+            <text x="120" y="3" text-anchor="middle" fill="#90caf9" font-size="9" font-weight="800">◆</text>
+
+            <circle cx="142" cy="0" r="8.5" fill="#0b2e24" stroke="#26a17b" stroke-width="1.2"/>
+            <text x="142" y="3" text-anchor="middle" fill="#26a17b" font-size="9" font-weight="800">₮</text>
+
+            <circle cx="164" cy="0" r="8.5" fill="#1b1229" stroke="#a855f7" stroke-width="1.2"/>
+            <text x="164" y="3" text-anchor="middle" fill="#38bdf8" font-size="8" font-weight="800">≡</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="tag"><span class="dot"></span>Official Channel</div>
+    <h1>Opening Telegram...</h1>
+    <p>Connecting you to <strong>@cryptoxnavi</strong> automatically. Tap below to launch immediately.</p>
+
+    <div class="timer-wrap">
+      <svg width="78" height="78" viewBox="0 0 78 78">
+        <defs>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#34d399"/>
+            <stop offset="100%" stop-color="#f5c542"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-bg" cx="39" cy="39" r="34"/>
+        <circle class="ring-progress" id="progress-ring" cx="39" cy="39" r="34"/>
+      </svg>
+      <span class="timer-text"><span id="countdown">1.0</span>s</span>
+    </div>
+
+    <a class="btn" href="https://t.me/cryptoxnavi">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+      </svg>
+      Open Telegram Now
+    </a>
+
+    <div class="handle">@cryptoxnavi</div>
+  </main>
+
+  <script>
+    const targetUrl = "https://t.me/cryptoxnavi";
+    const durationMs = 1000;
+    const circumference = 2 * Math.PI * 34;
+    const startTime = performance.now();
+    const countdownEl = document.getElementById("countdown");
+    const ringEl = document.getElementById("progress-ring");
+
+    const timer = setInterval(() => {
+      const elapsed = performance.now() - startTime;
+      const progress = Math.min(1, elapsed / durationMs);
+      const remaining = Math.max(0, (durationMs - elapsed) / 1000);
+
+      countdownEl.textContent = remaining.toFixed(1);
+      ringEl.style.strokeDashoffset = (circumference * progress).toFixed(2);
+
+      if (elapsed >= durationMs) {
+        clearInterval(timer);
+        window.location.href = targetUrl;
+      }
+    }, 30);
+  </script>
+</body>
+</html>
